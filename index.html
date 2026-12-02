@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>윤서하 · 포트폴리오 | Yun Seoha Portfolio</title>
+<meta name="description" content="솔담대학교 경영정보학과 윤서하의 가상 포트폴리오 · 전력수요예측, 데이터 분석, SQL·Python">
+<style>
+:root{
+  --cream:#f6efdd; --cream-2:#fbf6ea; --paper:#fffdf7;
+  --green:#1f4d3a; --green-2:#2e6a50; --green-soft:#dfe8df;
+  --ink:#22302a; --muted:#6b7a70; --line:#e3dac4;
+  --accent:#c98b3b; --shadow:rgba(31,77,58,.16);
+  --radius:18px; --maxw:1080px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Pretendard','Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR','Microsoft YaHei',sans-serif;
+  color:var(--ink); background:var(--cream); line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+
+header{
+  position:sticky;top:0;z-index:50;background:rgba(251,246,234,.88);
+  backdrop-filter:saturate(140%) blur(8px);border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--green);letter-spacing:.3px}
+.brand .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(201,139,59,.18)}
+.menu{display:flex;gap:6px;list-style:none}
+.menu a{
+  display:inline-block;padding:8px 14px;border-radius:999px;font-weight:600;font-size:.95rem;color:var(--ink);
+  transition:background .2s,color .2s;
+}
+.menu a:hover,.menu a:focus-visible{background:var(--green);color:#fff;outline:none}
+.menu a:focus-visible{box-shadow:0 0 0 3px rgba(201,139,59,.5)}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:44px;height:40px;cursor:pointer;color:var(--green)}
+.burger svg{margin:auto}
+
+.hero{padding:60px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center}
+.tagline{display:inline-flex;align-items:center;gap:8px;background:var(--green-soft);color:var(--green);
+  padding:6px 14px;border-radius:999px;font-weight:700;font-size:.85rem}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3rem);color:var(--green);line-height:1.2;margin:16px 0 8px}
+.hero .role{color:var(--accent);font-weight:700;margin-bottom:14px}
+.hero p{color:var(--muted);max-width:34em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{background:var(--paper);border:1px solid var(--line);padding:6px 12px;border-radius:999px;font-size:.85rem;font-weight:600;color:var(--green-2)}
+.cta{display:inline-flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:700;cursor:pointer;border:none;font-size:.95rem;transition:transform .15s,box-shadow .2s}
+.btn-primary{background:var(--green);color:#fff;box-shadow:0 8px 20px var(--shadow)}
+.btn-ghost{background:transparent;color:var(--green);border:1.5px solid var(--green)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid rgba(201,139,59,.6);outline-offset:2px}
+
+.scene-fig{position:relative;margin:0}
+.scene-motion{position:relative;width:100%;aspect-ratio:1/1;max-width:440px;margin:0 auto;will-change:transform}
+.scene-motion svg{width:100%;height:100%;filter:drop-shadow(0 18px 26px var(--shadow))}
+.scene-cap{font-size:.82rem;color:var(--muted);text-align:center;margin-top:10px;max-width:34em;margin-inline:auto}
+.scene-pause{position:absolute;top:6px;right:6px;z-index:3;background:var(--green);color:#fff;border:none;border-radius:999px;
+  padding:7px 14px;font-weight:700;font-size:.8rem;cursor:pointer;box-shadow:0 6px 14px var(--shadow)}
+.scene-pause:focus-visible{outline:3px solid rgba(201,139,59,.6);outline-offset:2px}
+
+section{padding:54px 0}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:26px}
+.sec-head .no{font-size:1rem;font-weight:800;color:var(--accent)}
+.sec-head h2{font-size:clamp(1.4rem,3vw,1.9rem);color:var(--green)}
+.sec-head .sub{margin-left:auto;color:var(--muted);font-size:.9rem}
+.alt{background:linear-gradient(180deg,var(--cream-2),var(--cream))}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;
+  box-shadow:0 6px 18px rgba(31,77,58,.06);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 30px var(--shadow)}
+.card .badge{align-self:flex-start;background:var(--green-soft);color:var(--green);font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.card h3{font-size:1.12rem;color:var(--green);margin-bottom:8px}
+.card p{color:var(--muted);font-size:.92rem;flex:1}
+.card .tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.card .tags span{font-size:.75rem;background:var(--cream);border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--green-2);font-weight:600}
+.more{margin-top:14px;align-self:flex-start}
+.more.small{padding:9px 16px;font-size:.85rem}
+
+.skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.skill{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.skill .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.skill .name{font-weight:700;color:var(--green)}
+.skill .lvl{font-size:.8rem;color:var(--accent);font-weight:700}
+.bar{height:9px;background:var(--green-soft);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--green-2));border-radius:999px}
+.skill .desc{font-size:.85rem;color:var(--muted);margin-top:8px}
+
+.timeline{position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:7px;top:4px;bottom:4px;width:2px;background:var(--line)}
+.tl{position:relative;margin-bottom:22px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.tl::before{content:"";position:absolute;left:-24px;top:20px;width:16px;height:16px;border-radius:50%;background:var(--green);border:3px solid var(--cream)}
+.tl .when{font-size:.8rem;color:var(--accent);font-weight:700}
+.tl h4{color:var(--green);margin:2px 0 4px}
+.tl p{font-size:.9rem;color:var(--muted)}
+.tl .learn{font-size:.85rem;color:var(--green-2);font-weight:600;margin-top:6px}
+
+.contact{background:var(--green);color:var(--cream-2);border-radius:24px;padding:44px 30px;text-align:center}
+.contact h2{color:#fff}
+.contact p{opacity:.9;max-width:36em;margin:10px auto 22px}
+.contact .mail{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--green);font-weight:800;
+  padding:14px 24px;border-radius:14px;font-size:1.05rem}
+.contact .mail:hover{background:var(--cream)}
+
+footer{padding:30px 0 50px;text-align:center;color:var(--muted);font-size:.85rem}
+.note{background:var(--cream-2);border:1px dashed var(--line);border-radius:12px;padding:12px 16px;color:var(--muted);font-size:.85rem;max-width:var(--maxw);margin:0 auto 20px}
+
+dialog{border:none;border-radius:20px;padding:0;max-width:640px;width:92%;background:var(--paper);color:var(--ink);box-shadow:0 30px 70px rgba(0,0,0,.28)}
+dialog::backdrop{background:rgba(31,77,58,.45);backdrop-filter:blur(2px)}
+.modal-in{padding:28px}
+.modal-in .badge{background:var(--green-soft);color:var(--green);font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;display:inline-block;margin-bottom:10px}
+.modal-in h3{color:var(--green);font-size:1.4rem;margin-bottom:14px}
+.modal-in .block{margin-bottom:16px}
+.modal-in .block h5{color:var(--accent);font-size:.85rem;letter-spacing:.5px;margin-bottom:4px}
+.modal-in .block p{color:var(--muted);font-size:.95rem}
+.modal-close{position:absolute;top:14px;right:14px;background:var(--cream);border:1px solid var(--line);border-radius:10px;width:38px;height:38px;cursor:pointer;color:var(--green);font-size:1.1rem}
+.modal-close:hover{background:var(--green);color:#fff}
+
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:24px}
+  .scene-fig{order:2}
+  .cards{grid-template-columns:1fr}
+  .skill-grid{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .menu{display:none;position:absolute;flex-direction:column;top:64px;left:0;right:0;background:var(--paper);
+    padding:10px 16px 16px;border-bottom:1px solid var(--line);box-shadow:0 12px 24px var(--shadow)}
+  .menu.open{display:flex}
+  .menu a{display:block}
+  .burger{display:block}
+  .cards{grid-template-columns:1fr}
+  .sec-head .sub{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .scene-motion{transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand"><span class="dot"></span>Yun Seoha · 윤서하</div>
+    <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <ul class="menu" id="menu">
+      <li><a href="#intro">소개</a></li>
+      <li><a href="#projects">프로젝트</a></li>
+      <li><a href="#skills">역량</a></li>
+      <li><a href="#activities">활동</a></li>
+      <li><a href="#contact">연락처</a></li>
+    </ul>
+  </div>
+</header>
+
+<a id="intro"></a>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tagline">솔담대학교 경영정보학과</span>
+      <h1>데이터로 문제를 푸는<br>경영정보학도 윤서하</h1>
+      <div class="role">목표 직무 · 데이터 분석가 / 에너지·ESG 데이터 엔지니어</div>
+      <p>관심 분야는 <strong>전력 수요 예측</strong>과 <strong>데이터 기반 의사결정</strong>입니다.
+         Python·SQL로 흩어진 기록을 정리하고 패턴을 찾아, 조직이 더 나은 선택을 하도록 돕고 싶습니다.
+         모아빛에너지처럼 데이터로 사회에 좋은 영향을 주는 기업에서 일하는 것이 목표입니다.</p>
+      <div class="chips">
+        <span class="chip">전력수요예측</span><span class="chip">데이터 분석</span>
+        <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">ESG</span>
+      </div>
+      <div class="cta">
+        <a href="#projects"><button class="btn btn-primary">프로젝트 보기 →</button></a>
+        <a href="#contact"><button class="btn btn-ghost">연락하기</button></a>
+      </div>
+    </div>
+
+    <figure class="scene-fig">
+      <button class="scene-pause" id="scenePause" aria-pressed="false">움직임 멈춤</button>
+      <div class="scene-motion" id="sceneMotion" aria-hidden="true">
+        <svg viewBox="0 0 400 400" role="img">
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#efe6d1"/>
+            </radialGradient>
+            <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#c98b3b"/><stop offset="100%" stop-color="#a9702c"/>
+            </linearGradient>
+            <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1f4d3a" flood-opacity="0.18"/>
+            </filter>
+          </defs>
+          <circle cx="200" cy="190" r="170" fill="url(#glow)"/>
+          <circle cx="200" cy="190" r="170" fill="none" stroke="#e3dac4" stroke-width="2"/>
+          <g filter="url(#soft)">
+            <path d="M92 300c-16-30-16-66 4-96 8 30 6 66-4 96z" fill="#2e6a50"/>
+            <path d="M100 302c-2-34 12-60 34-74-4 30-14 58-34 74z" fill="#3f8a66"/>
+            <path d="M104 300c6-30 26-50 52-56-10 26-28 48-52 56z" fill="#57a07b"/>
+            <rect x="86" y="298" width="44" height="34" rx="8" fill="#c98b3b"/>
+          </g>
+          <rect x="70" y="300" width="260" height="20" rx="8" fill="url(#desk)" filter="url(#soft)"/>
+          <rect x="92" y="320" width="16" height="44" rx="6" fill="#a9702c"/>
+          <rect x="292" y="320" width="16" height="44" rx="6" fill="#a9702c"/>
+          <g filter="url(#soft)">
+            <rect x="118" y="196" width="84" height="62" rx="8" fill="#1f4d3a"/>
+            <rect x="124" y="202" width="72" height="46" rx="4" fill="#dfe8df"/>
+            <polyline points="128,238 142,224 152,232 166,212 180,226" fill="none" stroke="#2e6a50" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="154" y="258" width="12" height="42" fill="#1f4d3a"/>
+            <rect x="206" y="204" width="70" height="54" rx="8" fill="#2e6a50"/>
+            <rect x="211" y="209" width="60" height="40" rx="4" fill="#fbf6ea"/>
+            <rect x="218" y="230" width="8" height="14" rx="2" fill="#c98b3b"/>
+            <rect x="230" y="222" width="8" height="22" rx="2" fill="#2e6a50"/>
+            <rect x="242" y="236" width="8" height="8" rx="2" fill="#57a07b"/>
+            <rect x="236" y="258" width="10" height="42" fill="#2e6a50"/>
+          </g>
+          <g filter="url(#soft)">
+            <rect x="288" y="276" width="26" height="24" rx="6" fill="#c98b3b"/>
+            <path d="M314 282c8 0 8 12 0 12" fill="none" stroke="#a9702c" stroke-width="4"/>
+            <path d="M294 272c0-4 4-4 4-8M302 272c0-4 4-4 4-8" stroke="#9bb3a6" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          </g>
+          <g filter="url(#soft)">
+            <circle cx="200" cy="150" r="40" fill="#f3d7b3"/>
+            <path d="M162 146a38 30 0 0 1 76 0c-6-22-22-30-38-30s-32 8-38 30z" fill="#3a2a1c"/>
+            <circle cx="188" cy="152" r="4" fill="#3a2a1c"/><circle cx="212" cy="152" r="4" fill="#3a2a1c"/>
+            <path d="M190 164q10 8 20 0" stroke="#c07a55" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <circle cx="180" cy="160" r="5" fill="#f0b89a" opacity=".6"/><circle cx="220" cy="160" r="5" fill="#f0b89a" opacity=".6"/>
+            <rect x="168" y="188" width="64" height="40" rx="18" fill="#2e6a50"/>
+          </g>
+        </svg>
+      </div>
+      <figcaption class="scene-cap">이 그림은 <strong>가상의 데이터 작업실</strong>을 담은 일러스트입니다.
+        두 개의 모니터(전력 데이터·차트), 귀여운 캐릭터, 나무 책상·식물·머그컵을 인라인 SVG로 표현했습니다.
+        실제 인물 사진이나 외부 이미지는 사용하지 않았습니다.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="wrap"><p class="note">본 페이지의 인물·학교·기업·수상·활동은 모두 <strong>수업용 가상 설정</strong>입니다. 개인정보(학번·주소)·비밀번호·API 키는 공개하지 않습니다.</p></div>
+
+<section id="projects" class="alt">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">02</span><h2>프로젝트</h2><span class="sub">문제 · 역할 · 방법 · 결과 · 배움</span></div>
+    <div class="cards" id="projectCards"></div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">03</span><h2>보유 역량</h2><span class="sub">도구 + 실제 활용 경험</span></div>
+    <div class="skill-grid" id="skillGrid"></div>
+  </div>
+</section>
+
+<section id="activities" class="alt">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">04</span><h2>활동 기록</h2><span class="sub">기간 · 역할 · 배운 점</span></div>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <h2>함께 데이터를 이야기해요</h2>
+      <p>프로젝트 제안, 스터디 참여, 피드백 모두 환영합니다. 편하게 메일 남겨 주세요.</p>
+      <a class="mail" href="mailto:seoha@example.com">seoha@example.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Yun Seoha · 솔담대학교 경영정보학과 · 수업용 가상 포트폴리오 (Boram Kwon 교수 AI Portfolio Lab)</footer>
+
+<dialog id="detail">
+  <button class="modal-close" id="modalClose" aria-label="닫기">✕</button>
+  <div class="modal-in" id="modalIn"></div>
+</dialog>
+
+<script>
+const PROJECTS=[
+ {badge:"대회 · 별숲데이터챌린지",title:"별숲 캠퍼스 전력 수요 예측",short:"교실·기숙사의 시간대별 전력 사용 기록을 모아, 다음 주 전력 수요를 예측하는 모델을 만들었습니다.",tags:["Python","Prophet","SQL","시계열"],
+  problem:"캠퍼스 에너지 계획이 경험에 의존해, 피크 시간대 전력 부족과 낭비가 반복됐습니다. 저는 데이터 정제와 수요 예측 모델 구축을 맡았습니다.",
+  method:"3년간의 시간별 전력 기록을 SQL로 정제하고, Python(Prophet)로 요일·계절·학기 일정을 반영해 예측했습니다. 7일 단위 교차검증으로 오차를 줄였습니다.",
+  result:"MAPE 약 12%로 주간 수요를 예측, 피크 시간대 사전 배분에 활용할 수 있다는 것을 확인했습니다.",
+  learn:"정제된 데이터와 도메인 이해가 모델보다 중요하다는 것을 배웠습니다. 코드와 결과 요약은 GitHub에 정리했습니다."},
+ {badge:"인턴 · 여울데이터랩",title:"모아빛에너지 고객 전력 사용 패턴 분석",short:"고객의 사용량 데이터를 클러스터링해, 에너지 절약 캠페인 대상군을 제안했습니다.",tags:["SQL","Python","k-means","시각화"],
+  problem:"절감 캠페인을 모두에게 같은 방식으로 보내 효과 측정이 어려웠습니다. 저는 사용 패턴을 유형화하는 분석을 담당했습니다.",
+  method:"SQL로 사용량·요금·계약 정보를 조합하고, 표준화 후 k-means로 4개 유형을 도출했습니다. 유형별 특성을 matplotlib로 시각화했습니다.",
+  result:"심야 사용 비중이 높은 유형을 특정해, 타깃형 캠페인 시나리오를 팀에 제안했습니다.",
+  learn:"분석 결과가 실제 현장 언어로 전달될 때 가치가 생긴다는 것을 배웠습니다."},
+ {badge:"스터디 · 도담",title:"캠퍼스 탄소발자국 계산기(웹)",short:"학과 친구들이 일상 활동의 탄소량을 스스로 계산·기록하는 간단한 웹페이지를 만들었습니다.",tags:["HTML","CSS","JavaScript"],
+  problem:"탄소 관리가 추상적으로 느껴져 참여가 낮았습니다. 저는 인터랙션과 퍼블리싱을 맡았습니다.",
+  method:"입력폼·결과 카드·차트를 HTML·CSS·JavaScript로 구현하고, GitHub Pages로 배포해 공유 링크를 만들었습니다.",
+  result:"친구들이 스스로 절감 항목을 정하고 변화 기록을 공유하는 계기가 됐습니다.",
+  learn:"작은 인터랙션이 행동 변화를 유도할 수 있다는 것을 배웠습니다."}
+];
+const SKILLS=[
+ {name:"Python",lvl:"중급",pct:75,desc:"pandas·matplotlib로 데이터 정리와 시각화, 간단한 예측 모델 구현"},
+ {name:"SQL",lvl:"중급",pct:72,desc:"여러 테이블을 JOIN·집계해 분석용 데이터셋 구성"},
+ {name:"데이터 시각화",lvl:"중급",pct:68,desc:"의사결정자를 위한 차트 설계, 스토리 구성"},
+ {name:"HTML·CSS·JavaScript",lvl:"기초",pct:60,desc:"반응형 웹 제작과 GitHub Pages 배포 (본 페이지 포함)"},
+ {name:"엑셀·BI",lvl:"중급",pct:66,desc:"피벗·함수로 요약, 대시보드로 지표 관리"},
+ {name:"협업·커뮤니케이션",lvl:"강점",pct:80,desc:"Git·이슈 트래커로 기록, 비개발자와 요구사항 조율"}
+];
+const ACTIVITIES=[
+ {when:"2025.03 - 현재",title:"여울데이터랩 인턴",desc:"에너지 고객 사용 데이터 정제·분류 분석을 보조하며 리포트 초안을 작성했습니다.",learn:"배운 점 · 데이터를 질문으로 번역하는 힘"},
+ {when:"2024.09 - 2025.02",title:"도담 데이터 스터디 (부원)",desc:"주 1회 SQL·Python 스터디, 탄소발자국 계산기 프로젝트 공동 진행.",learn:"배운 점 · 함께 코드리뷰하며 성장"},
+ {when:"2024.06",title:"별숲 데이터 챌린지 참가",desc:"팀으로 전력 수요 예측 과제에 출전, 우수상(가상 설정).",learn:"배운 점 · 제한 시간 안에 문제 정의"}
+];
+
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+const pc=document.getElementById('projectCards');
+PROJECTS.forEach((p,i)=>{
+  const el=document.createElement('article');el.className='card';
+  el.innerHTML='<span class="badge">'+esc(p.badge)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.short)+'</p>'+
+   '<div class="tags">'+p.tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>'+
+   '<button class="btn btn-ghost more small" data-idx="'+i+'" aria-haspopup="dialog">상세보기 →</button>';
+  pc.appendChild(el);
+});
+const sg=document.getElementById('skillGrid');
+SKILLS.forEach(s=>{const el=document.createElement('div');el.className='skill';
+ el.innerHTML='<div class="top"><span class="name">'+esc(s.name)+'</span><span class="lvl">'+esc(s.lvl)+'</span></div>'+
+  '<div class="bar"><i style="width:'+s.pct+'%"></i></div><p class="desc">'+esc(s.desc)+'</p>';sg.appendChild(el);});
+const tl=document.getElementById('timeline');
+ACTIVITIES.forEach(a=>{const el=document.createElement('div');el.className='tl';
+ el.innerHTML='<div class="when">'+esc(a.when)+'</div><h4>'+esc(a.title)+'</h4><p>'+esc(a.desc)+'</p><div class="learn">'+esc(a.learn)+'</div>';tl.appendChild(el);});
+
+const dlg=document.getElementById('detail'),modalIn=document.getElementById('modalIn');
+let lastFocus=null;
+function openDetail(i){const p=PROJECTS[i];lastFocus=document.activeElement;
+ modalIn.innerHTML='<span class="badge">'+esc(p.badge)+'</span><h3>'+esc(p.title)+'</h3>'+
+  [['문제와 역할','<p>'+esc(p.problem)+'</p>'],
+   ['방법과 결과','<p>'+esc(p.method)+'</p><p style="margin-top:6px">'+esc(p.result)+'</p>'],
+   ['배움과 근거','<p>'+esc(p.learn)+'</p>']]
+  .map(b=>'<div class="block"><h5>'+b[0]+'</h5>'+b[1]+'</div>').join('');
+ dlg.showModal();document.getElementById('modalClose').focus();}
+pc.addEventListener('click',e=>{const b=e.target.closest('[data-idx]');if(b)openDetail(+b.dataset.idx);});
+document.getElementById('modalClose').addEventListener('click',()=>{dlg.close();if(lastFocus)lastFocus.focus();});
+dlg.addEventListener('click',e=>{if(e.target===dlg){dlg.close();if(lastFocus)lastFocus.focus();}});
+dlg.addEventListener('cancel',()=>{if(lastFocus)lastFocus.focus();});
+
+const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+burger.addEventListener('click',()=>{const open=menu.classList.toggle('open');burger.setAttribute('aria-expanded',open);});
+menu.addEventListener('click',e=>{if(e.target.tagName==='A'){menu.classList.remove('open');burger.setAttribute('aria-expanded','false');}});
+
+(function(){
+  const scene=document.getElementById('sceneMotion'),btn=document.getElementById('scenePause');
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouch=window.matchMedia('(hover: none)').matches;
+  let paused=false, mx=0,my=0, scrollY=0;
+  const FLOAT_AMP=5, FLOAT_PERIOD=7000, TILT=4, SCROLL_SHIFT=20;
+  if(!(isTouch||reduce)){
+    window.addEventListener('pointermove',e=>{
+      if(paused)return;
+      const r=scene.getBoundingClientRect();
+      mx=(e.clientX-(r.left+r.width/2))/(r.width/2);
+      my=(e.clientY-(r.top+r.height/2))/(r.height/2);
+    },{passive:true});
+  }
+  window.addEventListener('scroll',()=>{scrollY=window.scrollY||window.pageYOffset;},{passive:true});
+  btn.addEventListener('click',()=>{
+    paused=!paused;btn.setAttribute('aria-pressed',paused);
+    btn.textContent=paused?'움직임 시작':'움직임 멈춤';
+    if(paused){scene.style.transform='translate3d(0,0,0)';}
+  });
+  function tick(ts){
+    if(!paused && !reduce){
+      const float=Math.sin((ts%FLOAT_PERIOD)/FLOAT_PERIOD*Math.PI*2)*FLOAT_AMP;
+      const scrollShift=Math.min(scrollY*0.05,SCROLL_SHIFT);
+      let tx=mx*8, ty=my*6, rotX=-my*(TILT/2), rotY=mx*(TILT/2);
+      if(isTouch){tx=0;ty=0;rotX=0;rotY=0;}
+      scene.style.transform='translate3d('+tx+'px,'+(float+ty-scrollShift)+'px,0) rotateX('+rotX+'deg) rotateY('+rotY+'deg)';
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
